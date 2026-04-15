@@ -651,3 +651,113 @@ body {
     text-decoration-color: #e65100;
     text-underline-offset: 3px;
 }
+
+/* Блокировка боковой панели во время тренировки */
+.sidebar-blocked {
+    position: relative;
+    pointer-events: none;
+    user-select: none;
+}
+
+.sidebar-blocked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 16px;
+    z-index: 10;
+}
+
+.sidebar-blocked-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+    background: rgba(0,0,0,0.65);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Кнопка "Проработать" заблокирована во время тренировки */
+.error-cloud-blocked {
+    position: relative;
+    pointer-events: none;
+}
+
+.error-cloud-blocked #practiceErrorsBtn {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ===== ЗАДАНИЕ: РИФМА ===== */
+.rhyme-task-display {
+    background: linear-gradient(135deg, #fffbf0, #fff8e1);
+    border: 1px solid #ffe082;
+    border-left: 4px solid #ffc107;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin: 16px 0;
+}
+
+.rhyme-task-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #4a3000;
+    font-style: italic;
+}
+
+.rhyme-gap {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 3px solid #ff9800;
+    text-align: center;
+    margin: 0 4px;
+    font-style: normal;
+    font-weight: 700;
+    color: #e65100;
+    vertical-align: bottom;
+}
+
+/* ===== ЗАДАНИЕ: АНАЛОГИЯ ===== */
+.analogy-task-display {
+    background: linear-gradient(135deg, #f3f0ff, #ede7f6);
+    border: 1px solid #b39ddb;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 16px 0;
+    text-align: center;
+}
+
+.analogy-task-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #7c4dff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.analogy-task-word {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #4a148c;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.analogy-task-hint {
+    font-size: 0.95rem;
+    color: #6a1b9a;
+    background: rgba(255,255,255,0.6);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+}

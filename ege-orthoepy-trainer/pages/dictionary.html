@@ -21,36 +21,28 @@
     </nav>
 
     <div class="container mt-4">
-        <!-- Панель поиска и фильтров -->
         <div class="search-panel shadow-sm mb-4">
             <div class="row g-3">
-                <!-- Поиск -->
                 <div class="col-md-6">
                     <div class="input-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input type="text" class="form-control" id="searchInput" 
-                               placeholder="Введите слово для поиска...">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Введите слово для поиска...">
                         <button class="btn btn-outline-secondary" type="button" id="clearSearch">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>
                 </div>
-                
-                <!-- Фильтр по частям речи -->
                 <div class="col-md-4">
                     <select class="form-select" id="posFilter">
                         <option value="all">Все части речи</option>
                         <option value="noun">Существительные</option>
                         <option value="verb">Глаголы</option>
                         <option value="adjective">Прилагательные</option>
+                        <option value="participle">Причастия</option>
                         <option value="adverb">Наречия</option>
-                        <option value="other">Прочие</option>
+                        <option value="other">Прочее</option>
                     </select>
                 </div>
-                
-                <!-- Сортировка -->
                 <div class="col-md-2">
                     <select class="form-select" id="sortOrder">
                         <option value="asc">А → Я</option>
@@ -58,8 +50,6 @@
                     </select>
                 </div>
             </div>
-            
-            <!-- Алфавитный указатель -->
             <div class="alphabet-bar mt-3">
                 <button class="alphabet-btn active" data-letter="all">Все</button>
                 <button class="alphabet-btn" data-letter="А">А</button>
@@ -93,19 +83,17 @@
             </div>
         </div>
 
-        <!-- Статистика -->
         <div class="stats-row mb-3">
             <span class="badge bg-info">
-                <i class="bi bi-collection"></i> 
+                <i class="bi bi-collection"></i>
                 Всего слов: <strong id="totalWords">0</strong>
             </span>
             <span class="badge bg-success">
-                <i class="bi bi-funnel"></i> 
+                <i class="bi bi-funnel"></i>
                 Отображается: <strong id="displayedWords">0</strong>
             </span>
         </div>
 
-        <!-- Список слов -->
         <div id="wordsContainer">
             <div class="text-center py-5">
                 <div class="spinner-border text-primary" role="status">
