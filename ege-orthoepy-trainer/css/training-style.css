@@ -1,0 +1,653 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== ПРОГРЕСС-БАР ===== */
+.training-progress-bar {
+    background: white;
+    padding: 14px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.training-container {
+    padding: 3rem 0;
+}
+
+/* ===== КАРТОЧКА ТРЕНИРОВКИ ===== */
+.training-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 32px;
+    margin-bottom: 20px;
+}
+
+.task-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.task-header h3 {
+    color: #495057;
+    font-weight: 600;
+}
+
+/* ===== BADGE РЕЖИМА ===== */
+.task-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* ===== ОТОБРАЖЕНИЕ СЛОВА ===== */
+.word-display {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.word-display h1 {
+    color: white;
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+}
+
+/* ===== ВАРИАНТЫ ОТВЕТА ===== */
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.answer-btn {
+    padding: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: 3px solid #dee2e6;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.answer-btn:hover:not(:disabled) {
+    border-color: #667eea;
+    background: #f0f4ff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.answer-btn:disabled {
+    cursor: not-allowed;
+}
+
+.answer-btn.correct {
+    border-color: #28a745;
+    background: #d4edda;
+    color: #155724;
+}
+
+.answer-btn.incorrect {
+    border-color: #dc3545;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ===== КОНТЕКСТНЫЕ ЗАДАНИЯ ===== */
+.context-display {
+    background: linear-gradient(135deg, #fff9f0, #fff3e0);
+    border: 1px solid #ffcc80;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+.context-gap {
+    display: inline-block;
+    min-width: 120px;
+    border-bottom: 3px solid #ff9800;
+    text-align: center;
+    margin: 0 4px;
+    font-weight: 700;
+}
+
+.context-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.context-option {
+    padding: 12px 24px;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    background: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.context-option:hover:not(:disabled) {
+    border-color: #ff9800;
+    background: #fff9f0;
+}
+
+.context-option.correct {
+    background: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+.context-option.incorrect {
+    background: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+}
+
+/* ===== ФОРМЫ СЛОВА ===== */
+.word-form-display {
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #f0fff4, #e8f5e9);
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.word-form-arrow {
+    font-size: 2rem;
+    color: #28a745;
+    margin: 0 16px;
+}
+
+.word-form-source {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #28a745;
+}
+
+.word-form-target {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #212529;
+}
+
+.form-description {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 8px;
+}
+
+/* ===== ОБРАТНАЯ СВЯЗЬ ===== */
+.feedback-message {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.feedback-message.correct-feedback {
+    background: #d4edda;
+    border: 2px solid #28a745;
+}
+
+.feedback-message.incorrect-feedback {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+}
+
+.feedback-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.feedback-content h6 {
+    margin: 0 0 4px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.feedback-correct {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+/* ===== УДАРНАЯ БУКВА ===== */
+.stressed-letter {
+    color: #dc3545;
+    font-weight: 900;
+    text-decoration: underline;
+    text-decoration-color: #dc3545;
+    text-decoration-thickness: 3px;
+}
+
+/* ===== СТАТИСТИКА ===== */
+.training-stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.stat-item i {
+    font-size: 1.3rem;
+}
+
+/* ===== ВЫБОР РЕЖИМА ===== */
+.mode-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.mode-card {
+    border: 2px solid #e9ecef;
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    text-align: center;
+}
+
+.mode-card:hover {
+    border-color: #667eea;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+    transform: translateY(-3px);
+}
+
+.mode-card.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102,126,234,0.08), rgba(102,126,234,0.02));
+}
+
+.mode-card.disabled-mode {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.mode-card .mode-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.mode-card h6 {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #212529;
+}
+
+.mode-card p {
+    font-size: 0.78rem;
+    color: #6c757d;
+    margin: 0;
+}
+
+/* ===== НАВИГАЦИЯ ПО БЛОКАМ ===== */
+.block-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.block-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 2px solid #dee2e6;
+    background: white;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.block-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.block-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.block-btn.completed {
+    background: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+/* ===== АНАЛОГИИ ===== */
+.analogy-section {
+    background: linear-gradient(135deg, #f8f9ff, #e8f0ff);
+    border: 1px solid #c5d8ff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.analogy-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.analogy-header h6 {
+    margin: 0;
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+.analogy-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.analogy-word {
+    background: white;
+    border: 1px solid #c5d8ff;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.analogy-word .stressed {
+    color: #0d6efd;
+    font-weight: 800;
+}
+
+/* ===== ОБЛАКО ОШИБОК ===== */
+.error-cloud {
+    background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+    border: 1px solid #ffb3b3;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.error-cloud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.error-cloud-title {
+    font-weight: 700;
+    color: #dc3545;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.error-word-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1px solid #ffb3b3;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.error-word-tag:hover {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.error-word-tag .error-count {
+    background: #dc3545;
+    color: white;
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+}
+
+.error-word-tag:hover .error-count {
+    background: white;
+    color: #dc3545;
+}
+
+/* ===== СЛОВНИК ===== */
+.wordbook-section {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.wordbook-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s;
+}
+
+.wordbook-item:hover {
+    background: #f8f9fa;
+}
+
+.wordbook-item.marked {
+    background: linear-gradient(135deg, #fff3cd, #fff8e1);
+    border-color: #ffc107;
+}
+
+.wordbook-item.marked-hard {
+    background: linear-gradient(135deg, #f8d7da, #ffe0e0);
+    border-color: #dc3545;
+}
+
+.word-stress-display {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.mark-btn {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    border: 1px solid #dee2e6;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mark-btn:hover {
+    background: #ffc107;
+    border-color: #ffc107;
+    color: white;
+}
+
+.mark-btn.active {
+    background: #ffc107;
+    border-color: #ffc107;
+    color: white;
+}
+
+.mark-btn.hard-active {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+/* ===== РЕЗУЛЬТАТЫ ===== */
+.result-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.result-stat {
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px;
+    background: #f8f9fa;
+}
+
+.result-stat h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.result-stat p {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin: 0;
+}
+
+#mistakesList {
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.mistake-item-result {
+    padding: 1rem;
+    background: #fff;
+    border-left: 4px solid #dc3545;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .word-display h1 {
+        font-size: 2rem;
+    }
+
+    .answer-options {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-btn {
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
+
+    .training-stats {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .result-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mode-selector {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ===== ПОДСКАЗКА-РИФМА ===== */
+.rhyme-hint {
+    background: linear-gradient(135deg, #fffbf0, #fff8e1);
+    border: 1px solid #ffe082;
+    border-left: 4px solid #ffc107;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.rhyme-hint-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #f57c00;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rhyme-hint-header i {
+    font-size: 1rem;
+}
+
+.rhyme-text {
+    font-size: 1rem;
+    color: #4a3000;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* Ударная буква в рифме */
+.rhyme-text .rhyme-stress {
+    color: #e65100;
+    font-weight: 800;
+    font-style: normal;
+    text-decoration: underline;
+    text-decoration-color: #e65100;
+    text-underline-offset: 3px;
+}

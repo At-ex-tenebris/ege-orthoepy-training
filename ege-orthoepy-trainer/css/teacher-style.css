@@ -1,0 +1,106 @@
+/* Статистические карточки для ошибок */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+}
+
+.stat-info h4 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stat-info small {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+/* Секции ошибок */
+.mistakes-section {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.mistakes-section h5 {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Список топ-ошибок */
+.mistake-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #dc3545;
+}
+
+.mistake-word-info {
+    flex: 1;
+}
+
+.mistake-word-info strong {
+    color: #dc3545;
+    font-size: 1.1rem;
+}
+
+.mistake-count {
+    background: #dc3545;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.word-correct {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.word-incorrect {
+    color: #dc3545;
+    text-decoration: line-through;
+}
+
+/* Таблица ошибок */
+#mistakesTable {
+    background: white;
+}
+
+#mistakesTable thead {
+    background: #495057;
+    color: white;
+}
+
+#mistakesTable tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.badge-pos {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* Адаптивность для статистики */
+@media (max-width: 768px) {
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+}

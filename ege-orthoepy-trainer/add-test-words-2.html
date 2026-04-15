@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наполнение базы слов (ЕГЭ)</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background-color: #f8f9fa; }
+        .log-container { 
+            max-height: 400px; 
+            overflow-y: auto; 
+            background: #212529; 
+            color: #0f0; 
+            padding: 15px; 
+            border-radius: 5px; 
+            font-family: monospace;
+            margin-top: 20px;
+        }
+        .status-badge { font-size: 0.9em; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="card-title mb-4">📚 Генератор базы слов ЕГЭ</h2>
+                <div class="alert alert-info">
+                    Нажмите кнопку ниже, чтобы добавить <strong>50+ ключевых слов</strong> из орфоэпического словника в базу данных Firestore.
+                </div>
+                
+                <button id="addWordsBtn" class="btn btn-primary btn-lg">
+                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                    Начать загрузку слов
+                </button>
+                
+                <div id="progressArea" class="mt-3" style="display:none;">
+                    <label>Прогресс:</label>
+                    <div class="progress">
+                        <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="statusLog" class="log-container">Ожидание запуска...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { collection, addDoc, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Функция для определения позиции ударения (индекс заглавной буквы)
+        function getStressPosition(wordWithStress) {
+            for (let i = 0; i < wordWithStress.length; i++) {
+                if (wordWithStress[i] === wordWithStress[i].toUpperCase() && 
+                    wordWithStress[i].toLowerCase() !== wordWithStress[i].toUpperCase()) {
+                    return i;
+                }
+            }
+            return 0;
+        }
+
+        // БОЛЬШОЙ СПИСОК СЛОВ
+        const words = [
+            // === СУЩЕСТВИТЕЛЬНЫЕ ===
+            { word: "аэропорты", wordWithStress: "аэропОрты", partOfSpeech: "noun", definition: "Множественное число от аэропорт", examples: ["Новые аэропОрты", "Список аэропОртов"] },
+            { word: "банты", wordWithStress: "бАнты", partOfSpeech: "noun", definition: "Украшение из ленты", examples: ["Завязать бАнты", "Красивые бАнты"] },
+            { word: "борода", wordWithStress: "бородА", partOfSpeech: "noun", definition: "Волосяной покров на нижней части лица", examples: ["Окладистая бородА", "Нет бородЫ"] },
+            { word: "бухгалтеров", wordWithStress: "бухгАлтеров", partOfSpeech: "noun", definition: "Родительный падеж мн.ч. от бухгалтер", examples: ["Курсы для бухгАлтеров"] },
+            { word: "вероисповедание", wordWithStress: "вероисповЕдание", partOfSpeech: "noun", definition: "Религиозная принадлежность", examples: ["Свобода вероисповЕдания"] },
+            { word: "гражданство", wordWithStress: "граждАнство", partOfSpeech: "noun", definition: "Правовая связь человека с государством", examples: ["Получить граждАнство"] },
+            { word: "дефис", wordWithStress: "дефИс", partOfSpeech: "noun", definition: "Знак препинания", examples: ["Писать через дефИс"] },
+            { word: "диспансер", wordWithStress: "диспансЕр", partOfSpeech: "noun", definition: "Лечебно-профилактическое учреждение", examples: ["Врач диспансЕра"] },
+            { word: "документ", wordWithStress: "докумЕнт", partOfSpeech: "noun", definition: "Деловая бумага", examples: ["Подписать докумЕнт"] },
+            { word: "жалюзи", wordWithStress: "жалюзИ", partOfSpeech: "noun", definition: "Шторы из пластинок", examples: ["Опустить жалюзИ"] },
+            { word: "значимость", wordWithStress: "знАчимость", partOfSpeech: "noun", definition: "Важность, значение", examples: ["ЗнАчимость события"] },
+            { word: "иксы", wordWithStress: "Иксы", partOfSpeech: "noun", definition: "Название буквы X во мн. числе", examples: ["Найти Иксы"] },
+            { word: "каталог", wordWithStress: "каталОг", partOfSpeech: "noun", definition: "Систематизированный перечень", examples: ["КаталОг товаров"] },
+            { word: "квартал", wordWithStress: "квартАл", partOfSpeech: "noun", definition: "Часть города или четверть года", examples: ["Жилой квартАл", "Отчет за квартАл"] },
+            { word: "километр", wordWithStress: "киломЕтр", partOfSpeech: "noun", definition: "Меры длины", examples: ["Прошел киломЕтр"] },
+            { word: "конусов", wordWithStress: "кОнусов", partOfSpeech: "noun", definition: "Род. падеж мн.ч. от конус", examples: ["Много кОнусов"] },
+            { word: "корысть", wordWithStress: "корЫсть", partOfSpeech: "noun", definition: "Стремление к наживе", examples: ["Действовать из корЫсти"] },
+            { word: "краны", wordWithStress: "крАны", partOfSpeech: "noun", definition: "Мн.ч. от кран (водопроводный)", examples: ["Починить крАны"] },
+            { word: "кремень", wordWithStress: "кремЕнь", partOfSpeech: "noun", definition: "Минерал, твердый камень", examples: ["Твердый как кремЕнь"] },
+            { word: "лекторов", wordWithStress: "лЕкторов", partOfSpeech: "noun", definition: "Род. падеж мн.ч. от лектор", examples: ["Слушать лЕкторов"] },
+            { word: "мусоропровод", wordWithStress: "мусоропровОд", partOfSpeech: "noun", definition: "Труба для удаления мусора", examples: ["Забитый мусоропровОд"] },
+            { word: "намерение", wordWithStress: "намЕрение", partOfSpeech: "noun", definition: "Желание, замысел", examples: ["Благие намЕрения"] },
+            { word: "новости", wordWithStress: "нОвости", partOfSpeech: "noun", definition: "Свежие известия", examples: ["Смотреть нОвости"] },
+            { word: "ногтя", wordWithStress: "нОгтя", partOfSpeech: "noun", definition: "Род. падеж ед.ч. от ноготь", examples: ["До кончиков нОгтя"] },
+            { word: "отрочество", wordWithStress: "Отрочество", partOfSpeech: "noun", definition: "Подростковый возраст", examples: ["Детство и Отрочество"] },
+            { word: "партер", wordWithStress: "партЕр", partOfSpeech: "noun", definition: "Нижний этаж зрительного зала", examples: ["Билет в партЕр"] },
+            { word: "портфель", wordWithStress: "портфЕль", partOfSpeech: "noun", definition: "Сумка для бумаг", examples: ["Школьный портфЕль"] },
+            { word: "свекла", wordWithStress: "свЁкла", partOfSpeech: "noun", definition: "Овощ", examples: ["Салат из свЁклы"] },
+            { word: "сироты", wordWithStress: "сирОты", partOfSpeech: "noun", definition: "Мн.ч. от сирота", examples: ["Остались сирОты"] },
+            { word: "средства", wordWithStress: "срЕдства", partOfSpeech: "noun", definition: "Деньги или способы", examples: ["Денежные срЕдства"] },
+            { word: "торты", wordWithStress: "тОрты", partOfSpeech: "noun", definition: "Мн.ч. от торт", examples: ["Вкусные тОрты", "Нет тОртов"] },
+            { word: "цемент", wordWithStress: "цемЕнт", partOfSpeech: "noun", definition: "Строительный материал", examples: ["Мешок цемЕнта"] },
+            { word: "шарфы", wordWithStress: "шАрфы", partOfSpeech: "noun", definition: "Мн.ч. от шарф", examples: ["Вязаные шАрфы"] },
+            { word: "шофер", wordWithStress: "шофЁр", partOfSpeech: "noun", definition: "Водитель", examples: ["Опытный шофЁр"] },
+            { word: "эксперт", wordWithStress: "экспЕрт", partOfSpeech: "noun", definition: "Специалист", examples: ["Мнение экспЕрта"] },
+
+            // === ГЛАГОЛЫ ===
+            { word: "баловать", wordWithStress: "баловАть", partOfSpeech: "verb", definition: "Изнеживать, доставлять удовольствие", examples: ["БаловАть детей"] },
+            { word: "брать", wordWithStress: "бралА", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["Она бралА книгу"] },
+            { word: "включить", wordWithStress: "включИт", partOfSpeech: "verb", definition: "Буд. вр., 3-е лицо, ед.ч.", examples: ["Он включИт свет"] },
+            { word: "вручить", wordWithStress: "вручИт", partOfSpeech: "verb", definition: "Буд. вр., 3-е лицо, ед.ч.", examples: ["ВручИт награду"] },
+            { word: "гнать", wordWithStress: "гналА", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["ГналА машину"] },
+            { word: "звонить", wordWithStress: "звонИт", partOfSpeech: "verb", definition: "Наст. вр., 3-е лицо, ед.ч.", examples: ["Телефон звонИт"] },
+            { word: "исчерпать", wordWithStress: "исчЕрпать", partOfSpeech: "verb", definition: "Израсходовать полностью", examples: ["ИсчЕрпать ресурсы"] },
+            { word: "класть", wordWithStress: "клАла", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["КлАла на стол"] },
+            { word: "клеить", wordWithStress: "клЕить", partOfSpeech: "verb", definition: "Соединять клеем", examples: ["КлЕить обои"] },
+            { word: "кровоточить", wordWithStress: "кровоточИть", partOfSpeech: "verb", definition: "Истекать кровью", examples: ["Рана кровоточИт"] },
+            { word: "лгать", wordWithStress: "лгалА", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["Она лгалА"] },
+            { word: "начать", wordWithStress: "начАть", partOfSpeech: "verb", definition: "Приступить к действию", examples: ["Пора начАть"] },
+            { word: "начать_ж", wordWithStress: "началА", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["Она началА работу"], word: "начать" }, // Дубликат слова, но другая форма
+            { word: "облегчить", wordWithStress: "облегчИть", partOfSpeech: "verb", definition: "Сделать более легким", examples: ["ОблегчИть боль"] },
+            { word: "ободрить", wordWithStress: "ободрИть", partOfSpeech: "verb", definition: "Внушить бодрость", examples: ["ОбодрИть друга"] },
+            { word: "озлобить", wordWithStress: "озлОбить", partOfSpeech: "verb", definition: "Сделать злым", examples: ["ОзлОбить врага"] },
+            { word: "пломбировать", wordWithStress: "пломбировАть", partOfSpeech: "verb", definition: "Заделывать пломбой", examples: ["ПломбировАть зуб"] },
+            { word: "повторить", wordWithStress: "повторИт", partOfSpeech: "verb", definition: "Буд. вр., 3-е лицо", examples: ["Он повторИт урок"] },
+            { word: "принять", wordWithStress: "принялА", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["ПринялА решение"] },
+            { word: "создать", wordWithStress: "создалА", partOfSpeech: "verb", definition: "Прош. вр., жен. род", examples: ["СоздалА шедевр"] },
+            { word: "черпать", wordWithStress: "чЕрпать", partOfSpeech: "verb", definition: "Доставать, извлекать", examples: ["ЧЕрпать воду", "ЧЕрпать силы"] },
+
+            // === ПРИЛАГАТЕЛЬНЫЕ ===
+            { word: "верна", wordWithStress: "вернА", partOfSpeech: "adjective", definition: "Краткая форма, жен. род", examples: ["Она ему вернА"] },
+            { word: "значимый", wordWithStress: "знАчимый", partOfSpeech: "adjective", definition: "Имеющий значение", examples: ["ЗнАчимый вклад"] },
+            { word: "красивее", wordWithStress: "красИвее", partOfSpeech: "adjective", definition: "Сравнительная степень", examples: ["Стала красИвее"] },
+            { word: "красивейший", wordWithStress: "красИвейший", partOfSpeech: "adjective", definition: "Превосходная степень", examples: ["КрасИвейший вид"] },
+            { word: "кухонный", wordWithStress: "кУхонный", partOfSpeech: "adjective", definition: "Относящийся к кухне", examples: ["кУхонный стол"] },
+            { word: "мозаичный", wordWithStress: "мозаИчный", partOfSpeech: "adjective", definition: "Сделанный из мозаики", examples: ["МозаИчный пол"] },
+            { word: "оптовый", wordWithStress: "оптОвый", partOfSpeech: "adjective", definition: "Продаваемый оптом", examples: ["ОптОвый рынок"] },
+            { word: "сливовый", wordWithStress: "слИвовый", partOfSpeech: "adjective", definition: "Сделанный из сливы", examples: ["СлИвовый сок"] },
+
+            // === ПРИЧАСТИЯ ===
+            { word: "загнутый", wordWithStress: "зАгнутый", partOfSpeech: "participle", definition: "Изогнутый край", examples: ["ЗАгнутый гвоздь"] },
+            { word: "занятый", wordWithStress: "зАнятый", partOfSpeech: "participle", definition: "Не свободный", examples: ["ЗАнятый человек"] },
+            { word: "кормящий", wordWithStress: "кормЯщий", partOfSpeech: "participle", definition: "Тот, кто кормит", examples: ["КормЯщая мать"] },
+            { word: "кровоточащий", wordWithStress: "кровоточАщий", partOfSpeech: "participle", definition: "Истекающий кровью", examples: ["КровоточАщая рана"] },
+            { word: "начавший", wordWithStress: "начАвший", partOfSpeech: "participle", definition: "Прошедшее время", examples: ["НачАвший дело"] },
+            { word: "начатый", wordWithStress: "нАчатый", partOfSpeech: "participle", definition: "Который начали", examples: ["НАчатый роман"] },
+            { word: "понявший", wordWithStress: "понЯвший", partOfSpeech: "participle", definition: "Прошедшее время", examples: ["ПонЯвший смысл"] },
+            { word: "снятый", wordWithStress: "снЯтый", partOfSpeech: "participle", definition: "Который сняли", examples: ["СнЯтый фильм"] },
+
+            // === НАРЕЧИЯ ===
+            { word: "вовремя", wordWithStress: "вОвремя", partOfSpeech: "adverb", definition: "В нужное время", examples: ["Пришел вОвремя"] },
+            { word: "доверху", wordWithStress: "дОверху", partOfSpeech: "adverb", definition: "До самого верха", examples: ["Налить дОверху"] },
+            { word: "донизу", wordWithStress: "дОнизу", partOfSpeech: "adverb", definition: "До самого низа", examples: ["Сверху дОнизу"] },
+            { word: "досуха", wordWithStress: "дОсуха", partOfSpeech: "adverb", definition: "До сухого состояния", examples: ["Вытереть дОсуха"] },
+            { word: "засветло", wordWithStress: "зАсветло", partOfSpeech: "adverb", definition: "Пока еще светло", examples: ["Вернуться зАсветло"] },
+            { word: "затемно", wordWithStress: "зАтемно", partOfSpeech: "adverb", definition: "Когда уже темно", examples: ["Встать зАтемно"] },
+            { word: "красиво", wordWithStress: "красИво", partOfSpeech: "adverb", definition: "Приятно для глаз", examples: ["Очень красИво"] },
+            { word: "надолго", wordWithStress: "надОлго", partOfSpeech: "adverb", definition: "На долгое время", examples: ["Уехать надОлго"] }
+        ];
+
+        document.getElementById('addWordsBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('addWordsBtn');
+            const log = document.getElementById('statusLog');
+            const progressBar = document.getElementById('progressBar');
+            const progressArea = document.getElementById('progressArea');
+            const spinner = btn.querySelector('.spinner-border');
+
+            // Блокируем кнопку
+            btn.disabled = true;
+            spinner.classList.remove('d-none');
+            progressArea.style.display = 'block';
+            log.innerHTML = `🚀 Старт загрузки ${words.length} слов...<br>`;
+
+            let addedCount = 0;
+            let skippedCount = 0;
+
+            try {
+                const dictRef = collection(db, 'dictionary');
+
+                for (let i = 0; i < words.length; i++) {
+                    const item = words[i];
+                    
+                    // 1. Проверяем, есть ли слово уже в базе (по точному совпадению wordWithStress)
+                    const q = query(dictRef, where("wordWithStress", "==", item.wordWithStress));
+                    const querySnapshot = await getDocs(q);
+
+                    if (!querySnapshot.empty) {
+                        log.innerHTML += `<span style="color:#ffc107">⚠ Пропуск: ${item.wordWithStress} (уже есть)</span><br>`;
+                        skippedCount++;
+                    } else {
+                        // 2. Добавляем новое слово
+                        // Вычисляем позицию ударения автоматически
+                        const stressPos = getStressPosition(item.wordWithStress);
+                        
+                        await addDoc(dictRef, {
+                            ...item,
+                            stressPosition: stressPos,
+                            addedAt: new Date().toISOString()
+                        });
+                        log.innerHTML += `✅ Добавлено: <strong>${item.wordWithStress}</strong><br>`;
+                        addedCount++;
+                    }
+
+                    // Обновляем прогресс
+                    const percent = Math.round(((i + 1) / words.length) * 100);
+                    progressBar.style.width = percent + '%';
+                    progressBar.textContent = percent + '%';
+                    
+                    // Автоскролл лога вниз
+                    log.scrollTop = log.scrollHeight;
+                }
+
+                log.innerHTML += `<br>🏁 <strong>ГОТОВО!</strong><br>Добавлено: ${addedCount}<br>Пропущено: ${skippedCount}`;
+                log.innerHTML += `<br><br><span style="color:white">Теперь можете перейти в панель админа/студента и проверить словарь.</span>`;
+
+            } catch (error) {
+                console.error(error);
+                log.innerHTML += `<br><span style="color:#dc3545">❌ КРИТИЧЕСКАЯ ОШИБКА: ${error.message}</span>`;
+                if (error.code === 'permission-denied') {
+                    log.innerHTML += `<br>💡 Подсказка: Проверьте Firestore Rules. У вас должны быть права на запись.`;
+                }
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('d-none');
+                btn.textContent = 'Загрузка завершена (повторить?)';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-success');
+            }
+        });
+    </script>
+</body>
+</html>

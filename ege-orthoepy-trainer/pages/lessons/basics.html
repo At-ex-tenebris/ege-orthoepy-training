@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы орфоэпии - ЕГЭ Орфоэпия</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/lesson-style.css">
+</head>
+<body data-lesson="basics">
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="../student.html">
+                <i class="bi bi-arrow-left-circle"></i> Назад к обучению
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text text-white me-3">
+                    <i class="bi bi-person-circle"></i> <span id="userName">Загрузка...</span>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Прогресс урока -->
+    <div class="lesson-progress-bar">
+        <div class="container">
+            <div class="progress" style="height: 8px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: 0%" 
+                     id="lessonProgressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <small class="text-muted mt-2 d-block">
+                Раздел <span id="currentSection">1</span> из <span id="totalSections">5</span>
+            </small>
+        </div>
+    </div>
+
+    <!-- Основной контент урока -->
+    <div class="container lesson-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <!-- Заголовок урока -->
+                <div class="lesson-header">
+                    <div class="lesson-icon">📖</div>
+                    <h1>Основы орфоэпии</h1>
+                    <div class="lesson-meta">
+                        <span class="badge bg-success">
+                            <i class="bi bi-clock"></i> ~10 минут
+                        </span>
+                        <span class="badge bg-info">
+                            <i class="bi bi-bookmark"></i> Теория
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Секция 1: Что такое орфоэпия -->
+                <section class="lesson-section" data-section="1">
+                    <h2><i class="bi bi-1-circle-fill text-success"></i> Что такое орфоэпия?</h2>
+                    <div class="content-block">
+                        <p class="lead">
+                            <strong>Орфоэпия</strong> (от греч. <em>orthos</em> — правильный и <em>epos</em> — речь) — 
+                            это раздел языкознания, изучающий нормы литературного произношения.
+                        </p>
+                        <p>
+                            В задании №4 ЕГЭ по русскому языку проверяется знание орфоэпических норм, 
+                            а именно — правильной постановки ударения в словах. Это задание, за которое можно получить 1 первичный балл.
+                        </p>
+                        
+                        <div class="info-box info">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <div>
+                                <strong>Важно!</strong>
+                                <p>В русском языке ударение свободное и подвижное, что создает трудности 
+                                в правильном произношении слов.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Зачем нужны орфоэпические нормы?</h4>
+                        <ul class="custom-list">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Обеспечивают единообразие произношения</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Облегчают понимание речи</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Являются признаком культуры речи</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Необходимы для успешной сдачи ЕГЭ</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Секция 2: Особенности русского ударения -->
+                <section class="lesson-section" data-section="2">
+                    <h2><i class="bi bi-2-circle-fill text-success"></i> Особенности русского ударения</h2>
+                    <div class="content-block">
+                        <p>Русское ударение имеет три главные особенности:</p>
+                        
+                        <div class="feature-card">
+                            <div class="feature-number">1</div>
+                            <div class="feature-content">
+                                <h5>Свободное (разноместное)</h5>
+                                <p>Ударение может падать на любой слог в слове: на первый (<em>вЕрба</em>), 
+                                второй (<em>водА</em>), третий (<em>молокО</em>) и т.д.</p>
+                                <div class="example-box">
+                                    <strong>Примеры:</strong>
+                                    <span class="word-example">вЕрба</span>
+                                    <span class="word-example">водА</span>
+                                    <span class="word-example">молокО</span>
+                                    <span class="word-example">директорА</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-number">2</div>
+                            <div class="feature-content">
+                                <h5>Подвижное</h5>
+                                <p>При изменении формы слова ударение может перемещаться с одного слога на другой.</p>
+                                <div class="example-box">
+                                    <strong>Примеры:</strong>
+                                    <span class="word-example">водА — вОды</span>
+                                    <span class="word-example">началА — нАчал</span>
+                                    <span class="word-example">принЯть — прИнял</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-number">3</div>
+                            <div class="feature-content">
+                                <h5>Смыслоразличительное</h5>
+                                <p>Разное ударение может полностью изменить значение слова.</p>
+                                <div class="example-box">
+                                    <strong>Примеры:</strong>
+                                    <span class="word-example">зАмок — замОк</span>
+                                    <span class="word-example">Атлас — атлАс</span>
+                                    <span class="word-example">Орган — оргАн</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция 3: Типичные ошибки -->
+                <section class="lesson-section" data-section="3">
+                    <h2><i class="bi bi-3-circle-fill text-success"></i> Типичные орфоэпические ошибки</h2>
+                    <div class="content-block">
+                        <p>Рассмотрим наиболее частые ошибки в постановке ударения:</p>
+                        
+                        <div class="error-examples">
+                            <div class="error-item">
+                                <div class="error-wrong">
+                                    <i class="bi bi-x-circle-fill text-danger"></i>
+                                    <span>звОнит</span>
+                                </div>
+                                <div class="error-arrow">→</div>
+                                <div class="error-correct">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>звонИт</span>
+                                </div>
+                            </div>
+
+                            <div class="error-item">
+                                <div class="error-wrong">
+                                    <i class="bi bi-x-circle-fill text-danger"></i>
+                                    <span>катАлог</span>
+                                </div>
+                                <div class="error-arrow">→</div>
+                                <div class="error-correct">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>каталОг</span>
+                                </div>
+                            </div>
+
+                            <div class="error-item">
+                                <div class="error-wrong">
+                                    <i class="bi bi-x-circle-fill text-danger"></i>
+                                    <span>дОговор</span>
+                                </div>
+                                <div class="error-arrow">→</div>
+                                <div class="error-correct">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>договОр</span>
+                                </div>
+                            </div>
+
+                            <div class="error-item">
+                                <div class="error-wrong">
+                                    <i class="bi bi-x-circle-fill text-danger"></i>
+                                    <span>свЁкла</span>
+                                </div>
+                                <div class="error-arrow">→</div>
+                                <div class="error-correct">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>свеклА</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-box warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <strong>Обратите внимание!</strong>
+                                <p>Многие ошибки связаны с влиянием разговорной речи и региональных особенностей произношения.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция 4: Как запомнить ударения -->
+                <section class="lesson-section" data-section="4">
+                    <h2><i class="bi bi-4-circle-fill text-success"></i> Как запомнить правильные ударения?</h2>
+                    <div class="content-block">
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <div class="tip-icon">📚</div>
+                                <h5>Используйте словари</h5>
+                                <p>Орфоэпический словарь — ваш главный помощник. Проверяйте все слова.</p>
+                            </div>
+
+                            <div class="tip-card">
+                                <div class="tip-icon">🐝</div>
+                                <h5>Придумывайте рифмы</h5>
+                                <p>Например: Прилетел мохнатый шмЕль и уселся на <strong>щавЕль</strong></p>
+                            </div>
+
+                            <div class="tip-card">  
+                                <div class="tip-icon">🔄</div>
+                                <h5>Повторяйте регулярно</h5>
+                                <p>Ежедневная практика помогает закрепить правильное произношение</p>
+                            </div>
+
+                            <div class="tip-card">
+                                <div class="tip-icon">✍️</div>
+                                <h5>Делайте упражнения</h5>
+                                <p>Проходите тренировки на нашей платформе для закрепления материала.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="lesson-section" data-section="5">
+                    <h2><i class="bi bi-5-circle-fill text-success"></i> Иноязычные слова (Французские)</h2>
+                    <div class="content-block">
+                        <p>Во французском языке ударение всегда падает на <strong>последний слог</strong>. Слова, пришедшие из этого языка, сохранили эту особенность.</p>
+                        
+                        <div class="feature-card">
+                            <div class="feature-number">F</div>
+                            <div class="feature-content">
+                                <h5>Ударение на последний слог:</h5>
+                                <div class="example-box">
+                                    <span class="word-example">жалюзИ</span>
+                                    <span class="word-example">партЕр</span>
+                                    <span class="word-example">диспансЕр</span>
+                                    <span class="word-example">дефИс</span>
+                                    <span class="word-example">апострОф</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Секция 5: Проверка знаний -->
+                <section class="lesson-section" data-section="6">
+                    <h2><i class="bi bi-6-circle-fill text-success"></i> Проверьте свои знания</h2>
+                    <div class="content-block">
+                        <p>Ответьте на несколько вопросов, чтобы закрепить изученный материал:</p>
+                        
+                        <div class="quiz-container">
+                            <!-- Вопрос 1 -->
+                            <div class="quiz-question" data-question="1" data-answer="b">
+                                <h5>Вопрос 1 из 7</h5>
+                                <p class="question-text">Что является основным объектом изучения орфоэпии в рамках задания №4 ЕГЭ?</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q1" value="a">
+                                        <span>Правила написания безударных гласных</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q1" value="b">
+                                        <span>Нормы постановки ударения в словах</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q1" value="c">
+                                        <span>Знаки препинания в сложных предложениях</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Вопрос 2 -->
+                            <div class="quiz-question" data-question="2" data-answer="c" style="display: none;">
+                                <h5>Вопрос 2 из 7</h5>
+                                <p class="question-text">Какое из утверждений о русском ударении является ЛОЖНЫМ?</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q2" value="a">
+                                        <span>Оно свободное (может падать на любой слог)</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q2" value="b">
+                                        <span>Оно подвижное (может менять место при изменении формы слова)</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q2" value="c">
+                                        <span>Оно фиксированное (всегда падает на предпоследний слог)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Вопрос 3 -->
+                            <div class="quiz-question" data-question="3" data-answer="b" style="display: none;">
+                                <h5>Вопрос 3 из 7</h5>
+                                <p class="question-text">В каком слове ударение поставлено ПРАВИЛЬНО?</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q3" value="a">
+                                        <span>звОнит</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q3" value="b">
+                                        <span>звонИт</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q3" value="c">
+                                        <span>звонит (допустимы оба варианта)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Вопрос 4 -->
+                            <div class="quiz-question" data-question="4" data-answer="a" style="display: none;">
+                                <h5>Вопрос 4 из 7</h5>
+                                <p class="question-text">Куда обычно падает ударение в заимствованных словах французского происхождения (жалюзи, партер, диспансер)?</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q4" value="a">
+                                        <span>На последний слог</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q4" value="b">
+                                        <span>На первый слог</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q4" value="c">
+                                        <span>На корень слова</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Вопрос 5 -->
+                            <div class="quiz-question" data-question="5" data-answer="b" style="display: none;">
+                                <h5>Вопрос 5 из 7</h5>
+                                <p class="question-text">Пример «нАчал — началА» иллюстрирует какое свойство ударения?</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q5" value="a">
+                                        <span>Смыслоразличительную функцию</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q5" value="b">
+                                        <span>Подвижность ударения</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q5" value="c">
+                                        <span>Разноместность (свободное ударение)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Вопрос 6 -->
+                            <div class="quiz-question" data-question="6" data-answer="a" style="display: none;">
+                                <h5>Вопрос 6 из 7</h5>
+                                <p class="question-text">В какой паре слов ударение выполняет СМЫСЛОРАЗЛИЧИТЕЛЬНУЮ функцию?</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q6" value="a">
+                                        <span>зАмок — замОк</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q6" value="b">
+                                        <span>тОрты — тОртов</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q6" value="c">
+                                        <span>каталОг — каталОги</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Вопрос 7 -->
+                            <div class="quiz-question" data-question="7" data-answer="c" style="display: none;">
+                                <h5>Вопрос 7 из 7</h5>
+                                <p class="question-text">Выберите вариант, где во обоих словах ударение стоит ПРАВИЛЬНО:</p>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q7" value="a">
+                                        <span>катАлог, квартАл</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q7" value="b">
+                                        <span>каталОг, квАртал</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="q7" value="c">
+                                        <span>каталОг, квартАл</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Результат теста -->
+                            <div id="quizResult" style="display: none;">
+                                <div class="quiz-result-box">
+                                    <div class="result-icon" id="resultIcon"></div>
+                                    <h4 id="resultTitle"></h4>
+                                    <p id="resultText"></p>
+                                </div>
+                            </div>
+
+                            <div class="quiz-navigation">
+                                <button class="btn btn-outline-secondary" id="quizPrevBtn" style="display: none;">
+                                    <i class="bi bi-arrow-left"></i> Назад
+                                </button>
+                                <button class="btn btn-success" id="quizNextBtn">
+                                    Далее <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Навигация урока -->
+                <div class="lesson-navigation">
+                    <a href="../student.html" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Вернуться к обучению
+                    </a>
+                    <button class="btn btn-success" id="completeLesson" style="display: none;">
+                        <i class="bi bi-check-circle"></i> Завершить урок
+                    </button>
+                    <a href="nouns.html" class="btn btn-primary" id="nextLessonBtn" style="display: none;">
+                        Следующий урок: Существительные <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../js/lesson.js"></script>
+</body>
+</html>

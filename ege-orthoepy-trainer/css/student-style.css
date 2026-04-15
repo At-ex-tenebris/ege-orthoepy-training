@@ -1,0 +1,340 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Карточки информации (верхние три блока) */
+.info-card {
+    background: white;
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.3s ease;
+    min-height: 220px;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-card .card-body {
+    padding: 1.5rem;
+}
+
+.info-card .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+}
+
+/* ID Display */
+.id-display {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.id-display h4 {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.help-text {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+}
+
+/* Статистика */
+.stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.stat-value {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #212529;
+}
+
+/* Список учителей */
+.teachers-list {
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.teachers-list .card {
+    margin-bottom: 0.5rem;
+    border: 1px solid #e9ecef;
+}
+
+.teachers-list .card:last-child {
+    margin-bottom: 0;
+}
+
+/* Орфоэпический тренажёр */
+.trainer-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.trainer-header {
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 1rem;
+}
+
+.trainer-header h3 {
+    color: #212529;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Сетка частей речи */
+.parts-of-speech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Карточки частей речи */
+.pos-card {
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pos-card.unlocked {
+    background: white;
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.pos-card.unlocked:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.pos-card.locked {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.pos-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.pos-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+}
+
+.pos-card-description {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+    min-height: 40px;
+}
+
+/* Индикатор прогресса */
+.progress-indicator {
+    margin: 1rem 0;
+}
+
+.progress-indicator .progress {
+    background-color: #e9ecef;
+    border-radius: 10px;
+}
+
+.progress-indicator small {
+    font-size: 0.75rem;
+}
+
+/* Оверлей для заблокированных карточек */
+.lock-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(108, 117, 125, 0.9);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Кнопки тренировки */
+.start-training {
+    width: 100%;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .parts-of-speech-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-card {
+        min-height: auto;
+    }
+}
+
+/* Раздел обучения */
+.learning-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.learning-header {
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #28a745;
+    padding-bottom: 1rem;
+}
+
+.learning-header h3 {
+    color: #212529;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Сетка модулей обучения */
+.learning-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+/* Карточки обучения */
+.learning-card {
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.learning-card.unlocked {
+    background: white;
+    border-color: #28a745;
+    box-shadow: 0 2px 6px rgba(40, 167, 69, 0.15);
+}
+
+.learning-card.unlocked:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+}
+
+.learning-card.locked {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.learning-card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.learning-icon {
+    font-size: 2rem;
+    margin-right: 0.75rem;
+}
+
+.learning-card-header h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #212529;
+    margin: 0;
+}
+
+.learning-description {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+    flex-grow: 1;
+    line-height: 1.4;
+}
+
+.learning-progress {
+    border-top: 1px solid #e9ecef;
+    padding-top: 0.5rem;
+    margin-top: auto;
+}
+
+.learning-progress small {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Кнопки просмотра урока */
+.view-lesson {
+    font-weight: 500;
+}
+
+.view-lesson:hover {
+    transform: translateY(-1px);
+}
+
+/* Адаптивность для обучения */
+@media (max-width: 768px) {
+    .learning-modules-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .learning-section {
+        padding: 1.5rem;
+    }
+}
+
+/* Различие между разделами */
+.learning-section {
+    border-left: 5px solid #28a745;
+}
+
+.trainer-section {
+    border-left: 5px solid #667eea;
+}

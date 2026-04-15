@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет ученика</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/student-style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">🎓 ЕГЭ Орфоэпия</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text text-white me-3">
+                    <i class="bi bi-person-circle"></i> <span id="userName">Загрузка...</span>
+                </span>
+                <button class="btn btn-outline-light btn-sm" id="logoutBtn">Выход</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Три блока в одной строке -->
+        <div class="row g-3 mb-4">
+            <!-- Уникальный ID -->
+            <div class="col-md-4">
+                <div class="info-card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">
+                            <i class="bi bi-card-heading text-primary"></i> Ваш уникальный ID
+                        </h6>
+                        <div class="id-display">
+                            <h4 id="studentId">Загрузка...</h4>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" id="copyIdBtn">
+                            <i class="bi bi-clipboard"></i> Копировать
+                        </button>
+                        <p class="help-text">Сообщите ID учителю для добавления в класс</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="col-md-4">
+                <div class="info-card shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-bar-chart text-success"></i> Статистика
+                        </h6>
+                        <div class="stats-content">
+                            <div class="stat-item">
+                                <span class="stat-label">Слов изучено:</span>
+                                <span class="stat-value" id="wordsCompleted">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Общий прогресс:</span>
+                                <span class="stat-value"><span id="progressPercent">0</span>%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Роль:</span>
+                                <span class="badge bg-success">Ученик</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мои учителя -->
+            <div class="col-md-4">
+                <div class="info-card shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-person-badge text-warning"></i> Мои учителя
+                        </h6>
+                        <div id="teachersList" class="teachers-list">
+                            <p class="text-muted small">Загрузка...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Раздел Обучение -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="learning-section shadow-sm">
+                    <div class="learning-header">
+                        <h3><i class="bi bi-lightbulb-fill"></i> Обучение</h3>
+                        <p class="text-muted mb-0">Изучите теорию перед началом тренировок</p>
+                    </div>
+
+                    <!-- Блоки обучения -->
+                    <div class="learning-modules-grid">
+                        <!-- Основы орфоэпии -->
+                        <div class="learning-card unlocked" data-lesson-id="basics">
+                            <div class="learning-card-header">
+                                <div class="learning-icon">📖</div>
+                                <h5>Основы орфоэпии</h5>
+                            </div>
+                            <p class="learning-description">Что такое орфоэпия и орфоэпические нормы русского языка</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~10 минут
+                                </small>
+                            </div>
+                            <a href="lessons/basics.html" class="btn btn-outline-primary btn-sm mt-2 w-100" >
+                                <i class="bi bi-eye"></i> Изучить
+                            </a>
+                        </div>
+
+                        <!-- Правила ударения в существительных -->
+                        <div class="learning-card locked" data-lesson-id="nouns">
+                            <div class="learning-card-header">
+                                <div class="learning-icon">📚</div>
+                                <h5>Существительные</h5>
+                            </div>
+                            <p class="learning-description">Правила постановки ударения в именах существительных</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~15 минут
+                                </small>
+                            </div>
+                            <a class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </a>
+                        </div>
+
+                        <!-- Правила ударения в глаголах -->
+                        <div class="learning-card locked" data-lesson-id="verbs">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="learning-card-header">
+                                <div class="learning-icon">🔄</div>
+                                <h5>Глаголы</h5>
+                            </div>
+                            <p class="learning-description">Ударение в глаголах настоящего, прошедшего и будущего
+                                времени</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~15 минут
+                                </small>
+                            </div>
+                            <a class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </a>
+                        </div>
+
+                        <!-- Правила ударения в прилагательных -->
+                        <div class="learning-card locked">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="learning-card-header">
+                                <div class="learning-icon">🎨</div>
+                                <h5>Прилагательные</h5>
+                            </div>
+                            <p class="learning-description">Особенности ударения в кратких и полных формах
+                                прилагательных</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~12 минут
+                                </small>
+                            </div>
+                            <a class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </a>
+                        </div>
+
+                        <!-- Причастия и деепричастия -->
+                        <div class="learning-card locked">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="learning-card-header">
+                                <div class="learning-icon">⚡</div>
+                                <h5>Причастия/деепричастия</h5>
+                            </div>
+                            <p class="learning-description">Ударение в причастиях и деепричастиях и отглагольных прилагальных</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~12 минут
+                                </small>
+                            </div>
+                            <a class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </a>
+                        </div>
+
+                        <!-- Наречия и служебные части речи -->
+                        <div class="learning-card locked">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="learning-card-header">
+                                <div class="learning-icon">🎯</div>
+                                <h5>Наречия</h5>
+                            </div>
+                            <p class="learning-description">Правила ударения в наречиях</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~10 минут
+                                </small>
+                            </div>
+                            <a class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </a>
+                        </div>
+
+                        <!-- Типичные ошибки -->
+                        <div class="learning-card locked">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="learning-card-header">
+                                <div class="learning-icon">⚠️</div>
+                                <h5>Типичные ошибки</h5>
+                            </div>
+                            <p class="learning-description">Разбор наиболее частых орфоэпических ошибок в речи</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-clock"></i> ~8 минут
+                                </small>
+                            </div>
+                            <a class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </a>
+                        </div>
+
+                        <!-- Справочник ударений -->
+                        <div class="learning-card unlocked">
+                            <div class="learning-card-header">
+                                <div class="learning-icon">📋</div>
+                                <h5>Орфоэпический словник</h5>
+                            </div>
+                            <p class="learning-description">Словник с правильными ударениями для ЕГЭ</p>
+                            <div class="learning-progress">
+                                <small class="text-muted">
+                                    <i class="bi bi-book"></i> Справочный материал
+                                </small>
+                            </div>
+                            <button class="btn btn-outline-success btn-sm mt-2 w-100"
+                                onclick="window.location.href='dictionary.html'">
+                                <i class="bi bi-search"></i> Открыть
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Орфоэпический тренажёр -->
+        <div class="row">
+            <div class="col-12">
+                <div class="trainer-section shadow-sm">
+                    <div class="trainer-header">
+                        <h3><i class="bi bi-book-half"></i> Орфоэпический тренажёр</h3>
+                        <p class="text-muted mb-0">Выберите часть речи для начала тренировки</p>
+                    </div>
+
+                    <!-- Карточки частей речи -->
+                    <div class="parts-of-speech-grid">
+                        <!-- Существительные -->
+                        <div class="pos-card unlocked" data-pos="noun">
+                            <div class="pos-card-icon">📚</div>
+                            <h5 class="pos-card-title">Существительные</h5>
+                            <div class="progress-indicator">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 0%"
+                                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-noun">
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    <span id="words-noun">0</span> из <span id="total-noun">150</span> слов
+                                </small>
+                            </div>
+                            <a href="training/noun_training.html" class="btn btn-primary btn-sm mt-2 w-100">
+                                <i class="bi bi-play-fill"></i> Начать
+                            </a>
+                        </div>
+
+                        <!-- Глаголы -->
+                        <div class="pos-card locked" data-pos="verb">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="pos-card-icon">🔄</div>
+                            <h5 class="pos-card-title">Глаголы</h5>
+                            <div class="progress-indicator">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-info" role="progressbar" style="width: 0%"
+                                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-verb">
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    <span id="words-verb">0</span> из <span id="total-verb">120</span> слов
+                                </small>
+                            </div>
+                            <button class="btn btn-secondary btn-sm mt-2" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </button>
+                        </div>
+
+                        <!-- Прилагательные -->
+                        <div class="pos-card locked" data-pos="adjective">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="pos-card-icon">🎨</div>
+                            <h5 class="pos-card-title">Прилагательные</h5>
+                            <div class="progress-indicator">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 0%"
+                                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-adjective">
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    <span id="words-adjective">0</span> из <span id="total-adjective">80</span> слов
+                                </small>
+                            </div>
+                            <button class="btn btn-secondary btn-sm mt-2" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </button>
+                        </div>
+
+                        <!-- Причастия -->
+                        <div class="pos-card locked" data-pos="participle">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="pos-card-icon">⚡</div>
+                            <h5 class="pos-card-title">Причастия/деепричастия</h5>
+                            <div class="progress-indicator">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 0%"
+                                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+                                        id="progress-participle"></div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    <span id="words-participle">0</span> из <span id="total-participle">70</span> слов
+                                </small>
+                            </div>
+                            <button class="btn btn-secondary btn-sm mt-2" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </button>
+                        </div>
+
+                        <!-- Наречия -->
+                        <div class="pos-card locked" data-pos="adverb">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="pos-card-icon">🎯</div>
+                            <h5 class="pos-card-title">Наречия</h5>
+                            <div class="progress-indicator">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-secondary" role="progressbar" style="width: 0%"
+                                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-adverb">
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    <span id="words-adverb">0</span> из <span id="total-adverb">50</span> слов
+                                </small>
+                            </div>
+                            <button class="btn btn-secondary btn-sm mt-2" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </button>
+                        </div>
+
+                        <!-- Смешанная тренировка -->
+                        <div class="pos-card locked" data-pos="mixed">
+                            <div class="lock-overlay">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div class="pos-card-icon">🎲</div>
+                            <h5 class="pos-card-title">Смешанная тренировка</h5>
+                            <div class="progress-indicator">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 0%"
+                                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-mixed">
+                                    </div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">
+                                    Доступно после изучения всех частей речи
+                                </small>
+                            </div>
+                            <button class="btn btn-secondary btn-sm mt-2" disabled>
+                                <i class="bi bi-lock"></i> Заблокировано
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/student-dashboard.js"></script>
+</body>
+
+</html>

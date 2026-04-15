@@ -1,0 +1,396 @@
+body {
+    background: #f5f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Прогресс-бар урока */
+.lesson-progress-bar {
+    background: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Контейнер урока */
+.lesson-container {
+    padding: 3rem 0;
+}
+
+/* Заголовок урока */
+.lesson-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.lesson-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.lesson-header h1 {
+    color: #212529;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.lesson-meta {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.lesson-meta .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Секции урока */
+.lesson-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lesson-section h2 {
+    color: #212529;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #28a745;
+}
+
+.content-block {
+    margin-bottom: 2rem;
+}
+
+.content-block:last-child {
+    margin-bottom: 0;
+}
+
+.content-block h4 {
+    color: #495057;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem 0;
+}
+
+.lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* Информационные блоки */
+.info-box {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+}
+
+.info-box.info {
+    background: #e7f3ff;
+    border-left: 4px solid #0d6efd;
+}
+
+.info-box.warning {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+
+.info-box i {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.info-box p {
+    margin-bottom: 0;
+}
+
+/* Пользовательский список */
+.custom-list {
+    list-style: none;
+    padding: 0;
+}
+
+.custom-list li {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.custom-list i {
+    font-size: 1.2rem;
+}
+
+/* Карточки особенностей */
+.feature-card {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #28a745;
+}
+
+.feature-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #28a745;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-content h5 {
+    color: #212529;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.example-box {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.word-example {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #e7f3ff;
+    border-radius: 6px;
+    margin: 0.25rem;
+    font-weight: 500;
+    color: #0d6efd;
+}
+
+/* Примеры ошибок */
+.error-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.error-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.error-wrong, .error-correct {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.error-wrong span {
+    text-decoration: line-through;
+    color: #dc3545;
+    font-weight: 500;
+}
+
+.error-correct span {
+    color: #28a745;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.error-arrow {
+    font-size: 1.5rem;
+    color: #6c757d;
+}
+
+/* Сетка советов */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+}
+
+.tip-card {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.tip-card h5 {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.tip-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    opacity: 0.95;
+}
+
+/* Тест (квиз) */
+.quiz-container {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.quiz-question {
+    margin-bottom: 2rem;
+}
+
+.quiz-question h5 {
+    color: #28a745;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.question-text {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #212529;
+    margin-bottom: 1.5rem;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quiz-option:hover {
+    border-color: #28a745;
+    background: #f0fff4;
+}
+
+.quiz-option input[type="radio"] {
+    margin-right: 1rem;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.quiz-option span {
+    font-size: 1rem;
+}
+
+.quiz-option input[type="radio"]:checked ~ span {
+    font-weight: 600;
+    color: #28a745;
+}
+
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.quiz-result-box {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.quiz-result-box h4 {
+    color: #212529;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Навигация урока */
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .lesson-section {
+        padding: 1.5rem;
+    }
+    
+    .feature-card {
+        flex-direction: column;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .lesson-navigation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .lesson-navigation .btn {
+        width: 100%;
+    }
+    
+    .error-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}

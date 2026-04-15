@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавление слов</title>
+</head>
+<body>
+    <h1>Добавление тестовых слов</h1>
+    <button id="addWordsBtn">Добавить 5 слов</button>
+    <div id="status"></div>
+
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const words = [
+            {
+                word: "каталог",
+                wordWithStress: "каталОг",
+                partOfSpeech: "noun",
+                stressPosition: 6,
+                definition: "Систематизированный перечень предметов",
+                examples: ["Библиотечный каталог", "Каталог товаров"],
+                addedAt: new Date().toISOString()
+            },
+            {
+                word: "звонит",
+                wordWithStress: "звонИт",
+                partOfSpeech: "verb",
+                stressPosition: 5,
+                definition: "Издавать звон",
+                examples: ["Он звонИт каждый день", "Телефон звонИт"],
+                addedAt: new Date().toISOString()
+            },
+            {
+                word: "договор",
+                wordWithStress: "договОр",
+                partOfSpeech: "noun",
+                stressPosition: 7,
+                definition: "Соглашение между сторонами",
+                examples: ["Подписать договОр", "Условия договОра"],
+                addedAt: new Date().toISOString()
+            },
+            {
+                word: "свекла",
+                wordWithStress: "свЁкла",
+                partOfSpeech: "noun",
+                stressPosition: 2,
+                definition: "Овощное растение с корнеплодом",
+                examples: ["Красная свЁкла", "Салат из свЁклы"],
+                addedAt: new Date().toISOString()
+            },
+            {
+                word: "красивее",
+                wordWithStress: "красИвее",
+                partOfSpeech: "adjective",
+                stressPosition: 5,
+                definition: "Сравнительная степень от красивый",
+                examples: ["Эта картина красИвее", "Стало красИвее"],
+                addedAt: new Date().toISOString()
+            }
+        ];
+
+        document.getElementById('addWordsBtn').addEventListener('click', async () => {
+            const status = document.getElementById('status');
+            status.innerHTML = 'Добавление...';
+            
+            try {
+                for (const word of words) {
+                    await addDoc(collection(db, 'dictionary'), word);
+                    status.innerHTML += `<br>✅ Добавлено: ${word.word}`;
+                }
+                status.innerHTML += '<br><br><strong>Готово! Можете удалить этот файл.</strong>';
+            } catch (error) {
+                status.innerHTML = `❌ Ошибка: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
